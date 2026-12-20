@@ -24,8 +24,10 @@ Claude Codeでは、次のコマンドでインストールします。
 
 | 項目 | 内容 | 初期値 |
 | --- | --- | --- |
-| `vault_path` | Obsidianのvaultの絶対パス | なし(必須) |
+| `vault_path` | Obsidianのvaultの絶対パス | なし |
 | `notes_dir` | ノートを置くフォルダ。vaultからの相対パス | `notes` |
+
+`vault_path`は空のままでも有効にできます。空のときは、初めて使うときにClaudeがObsidianのvaultの一覧から候補を出し、選んだパスを設定に保存します。
 
 # knowledge-note
 

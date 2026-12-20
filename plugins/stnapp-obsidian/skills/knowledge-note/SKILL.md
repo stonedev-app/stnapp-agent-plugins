@@ -18,7 +18,17 @@ description: 作業中に出てきた知識のうち、後で似た場面にな�
 
 以下では、この2つをつないだフォルダを「ノートのフォルダ」と呼ぶ。
 
-値が空のときや、`user_config`の参照が置き換わらずに残っているとき(Claude Code以外で使われた場合など)は、設定がない。ノートを作る前に、vaultの絶対パスとノートを置くフォルダをユーザーに聞き、その値で進める。Claude Codeなら`/config`で設定できることも伝える。
+ノートを置くフォルダの値が空なら`notes`を使う。
+
+vaultの値が空のときや、`user_config`の参照が置き換わらずに残っているとき(Claude Code以外で使われた場合など)は、vaultが設定されていない。ノートを作る前に、次の手順でvaultを決める。
+
+1. Obsidianが記録しているvaultの一覧を読む。一覧はObsidianのシステムフォルダにある`obsidian.json`で、`vaults`の各項目の`path`がvaultのパス。システムフォルダはOSごとに次の場所にある。読めないときや一覧が空のときは、vaultの絶対パスをユーザーに聞く。
+   - macOS: `~/Library/Application Support/obsidian/`
+   - Windows: `%APPDATA%\Obsidian\`
+   - Linux: `$XDG_CONFIG_HOME/obsidian/`。`XDG_CONFIG_HOME`が未設定なら`~/.config/obsidian/`
+2. 候補を番号付きで見せ、どれを使うか選んでもらう。候補が1つでも、選んでもらってから進める。
+3. Claude Codeなら、選ばれたパスを設定に保存してよいか聞く。承諾されたら、`~/.claude/settings.json`の`pluginConfigs`の中で、キーが`stnapp-obsidian@`で始まる項目の`options.vault_path`に書き込む。項目がなければ`stnapp-obsidian@stnapp-agent-plugins`の項目を作る。settings.jsonはユーザーの全プロジェクトに効くファイルなので、ほかの設定は変えない。断られたら保存せず、`/config`で設定できることを伝える。
+4. このセッションでは、選ばれたパスをvaultとして使う。
 
 vaultのパスが存在しないときは、ノートを作らずにユーザーに伝える。
 

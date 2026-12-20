@@ -8,8 +8,7 @@
     "vault_path": {
       "type": "directory",
       "title": "vaultのパス",
-      "description": "vaultの絶対パス",
-      "required": true
+      "description": "Obsidianのvaultの絶対パス。空のままなら、初めて使うときにClaudeが候補を探して設定する"
     },
     "notes_dir": {
       "type": "string",
