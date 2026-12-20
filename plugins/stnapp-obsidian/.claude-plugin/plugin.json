@@ -1,0 +1,21 @@
+{
+  "name": "stnapp-obsidian",
+  "description": "Obsidianのノートを扱うスキル集",
+  "author": {
+    "name": "stonedev-app"
+  },
+  "userConfig": {
+    "vault_path": {
+      "type": "directory",
+      "title": "vaultのパス",
+      "description": "vaultの絶対パス",
+      "required": true
+    },
+    "notes_dir": {
+      "type": "string",
+      "title": "ノートを置くフォルダ",
+      "description": "vaultからの相対パス",
+      "default": "notes"
+    }
+  }
+}

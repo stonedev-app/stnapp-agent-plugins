@@ -1,0 +1,13 @@
+{
+  "name": "stnapp-agent-plugins",
+  "description": "AIエージェント向けのプラグイン集",
+  "owner": {
+    "name": "stonedev-app"
+  },
+  "plugins": [
+    {
+      "name": "stnapp-obsidian",
+      "source": "./plugins/stnapp-obsidian"
+    }
+  ]
+}
