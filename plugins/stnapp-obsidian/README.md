@@ -5,6 +5,7 @@ Obsidianのノートを扱うスキル集です。
 | スキル | 呼び出し | 内容 |
 | --- | --- | --- |
 | knowledge-note | `/stnapp-obsidian:knowledge-note` | 作業中に出てきた知識を、出典付きの短いノートにしてvaultに残す |
+| note-lookup | `/stnapp-obsidian:note-lookup` | 頼まれたときにvaultのノートを読み、その内容をもとに答える |
 
 ## インストール
 
@@ -98,3 +99,13 @@ context: Obsidian vaultをgit管理する準備で.gitattributesを書いてい�
 ファイル名は`2026-12-04-gitattributes-binary.md`のように、日付と英小文字の短い題をつなげます。日本語の題は`#`の見出しと`aliases`に入れるので、Obsidianのクイックスイッチャーで日本語でも探せます。
 
 `obsidian:obsidian-markdown` skillが入っていれば、Obsidian形式の書き方はそれに従います。
+
+# note-lookup
+
+vaultに残したノートを、Claudeに読ませて答えさせるskillです。「vault見て」「Obsidian見て」のように頼んだときだけ動き、頼まなければ使われません。
+
+- まずノートの`summary`と`context`を見て候補を絞り、合うノートだけ本文を読みます。
+- 答えには、根拠にしたノートの題とファイル名を示します。
+- ノートに書いてあることと、Claudeが補ったことは分けて示します。
+- 合うノートがなければ、見つからなかったと伝えます。
+- ノートは読むだけで、書き換えません。
