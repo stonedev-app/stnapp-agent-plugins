@@ -10,8 +10,8 @@
       "source": "./plugins/stnapp-obsidian"
     },
     {
-      "name": "stnapp-writing",
-      "source": "./plugins/stnapp-writing"
+      "name": "stnapp-clarity",
+      "source": "./plugins/stnapp-clarity"
     }
   ]
 }

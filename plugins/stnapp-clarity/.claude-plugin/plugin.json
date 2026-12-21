@@ -1,0 +1,7 @@
+{
+  "name": "stnapp-clarity",
+  "description": "AIの文章や回答を、読み手に分かりやすくするスキル集",
+  "author": {
+    "name": "stonedev-app"
+  }
+}
